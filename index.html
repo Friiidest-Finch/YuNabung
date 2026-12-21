@@ -169,7 +169,12 @@ $('masuk').onsubmit=async e=>{
   if(error){$('info').textContent='Gagal masuk: '+error.message;return}
   buka();
 };
-$('keluar').onclick=async()=>{await antre;await db.auth.signOut();location.reload()};
+$('keluar').onclick=async()=>{
+  $('keluar').disabled=true;$('status').textContent='Keluar...';
+  try{await Promise.race([db.auth.signOut(),new Promise(r=>setTimeout(r,3000))])}catch(e){}
+  Object.keys(localStorage).filter(k=>k.startsWith('sb-')).forEach(k=>localStorage.removeItem(k));
+  location.reload();
+};
 function render(){
   const b=$('bln').value,q=$('cari').value.toLowerCase();
   let run=0;
