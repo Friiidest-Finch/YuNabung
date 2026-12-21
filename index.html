@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YuNabung</title>
+<meta name="claude:search" content="YuNabung adalah dashboard keuangan desktop dalam rupiah. Catat transaksi di tabel mirip Excel, lihat ringkasan dan grafik kategori.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f1f3f9;--card:#fff;--ink:#141c3a;--mute:#5b6384;--line:#d5daea;--pri:#2b47c9;--on:#fff;--coin:#ff9f5a;--out:#c2364f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1328;--card:#181e3a;--ink:#e8ebfa;--mute:#9aa2c4;--line:#2d355c;--pri:#8ea2ff;--on:#0d1230;--out:#ff8d9b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1328;--card:#181e3a;--ink:#e8ebfa;--mute:#9aa2c4;--line:#2d355c;--pri:#8ea2ff;--on:#0d1230;--out:#ff8d9b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 'Bricolage Grotesque',system-ui,sans-serif;display:flex;min-height:100vh}
+nav{width:200px;flex:none;background:var(--card);border-right:1px solid var(--line);padding:20px 12px}
+nav h1{font-size:1.3rem;margin:0 8px 20px}
+main{flex:1;min-width:0;padding:24px}
+input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+button{cursor:pointer;font-weight:600}
+button.on{background:var(--pri);color:var(--on);border-color:var(--pri)}
+nav button{display:block;width:100%;text-align:left;margin-bottom:6px}
+:focus-visible{outline:3px solid var(--coin)}
+h2{margin:0 0 16px}h3{margin:0 0 10px;font-size:1rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0;overflow-wrap:anywhere}
+.box b.big{display:block;font-size:1.5rem;font-weight:800}
+.mute{color:var(--mute)}.in{color:var(--pri)}.out{color:var(--out)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.wrap{overflow:auto;background:var(--card);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:840px}
+th,td{border:1px solid var(--line);padding:0;text-align:left}
+th,tfoot td{padding:8px;background:var(--bg)}
+td input,td select{border:0;border-radius:0;width:100%;background:transparent}
+select option{background:var(--card)}
+.r{text-align:right}td.r{padding:0 8px;white-space:nowrap}td input.r{text-align:right}
+tr.baru{background:color-mix(in srgb,var(--coin) 20%,transparent)}
+progress{width:100%;accent-color:var(--pri)}
+[hidden]{display:none!important}
+@media(max-width:760px){body{display:block}nav{width:auto}.cards,.two{grid-template-columns:1fr}main{padding:14px}}
+#masuk{margin:auto;width:min(340px,90vw);display:grid;gap:10px}
+#masuk h1{margin:0}
+
+nav{background:linear-gradient(170deg,#1b2a75,#2b47c9);color:#fff;border:0}
+nav button{background:transparent;border-color:transparent;color:#fff;padding:11px 14px;border-radius:12px}
+nav button:hover{background:#ffffff1f}
+nav button.on{background:#fff;color:#1b2a75}
+nav .mute{color:#dbe1ff}
+main{padding:32px}
+h2{font-size:1.9rem;font-weight:800}
+button{border-radius:10px;transition:filter .15s}button:hover{filter:brightness(1.1)}
+.box{border-radius:20px;padding:22px}
+.cards{grid-template-columns:1.6fr 1fr 1fr;gap:16px}.two{gap:16px;margin-top:16px}
+.cards .box:first-child{background:linear-gradient(135deg,#2b47c9,#6a3fc4);color:#fff;border:0}
+.cards .box:first-child .mute{color:#e3e6ff}.cards .box:first-child .big{font-size:2.4rem}
+.cards .box:nth-child(2){border-bottom:5px solid var(--pri)}.cards .box:nth-child(3){border-bottom:5px solid var(--coin)}
+.donat{width:170px;aspect-ratio:1;border-radius:50%;margin:4px auto 16px;-webkit-mask:radial-gradient(transparent 55%,#000 56%);mask:radial-gradient(transparent 55%,#000 56%)}
+.leg{display:flex;align-items:center;gap:8px;padding:5px 0}.leg i{width:12px;height:12px;border-radius:4px;flex:none}.leg span{margin-left:auto}
+#baru p{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.wrap{border-radius:14px}
+body:has(#masuk:not([hidden])){background:linear-gradient(140deg,#1b2a75,#6a3fc4)}
+#masuk{background:var(--card);padding:32px;border-radius:24px;width:min(380px,92vw);box-shadow:0 20px 50px #0005}
+#masuk h1{font-size:2rem;font-weight:800}#masuk input,#masuk button{padding:12px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}main{padding:14px}}
+.hero{background:linear-gradient(125deg,#1d2f8f,#3f5ee0);color:#fff;border-radius:22px;padding:26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:12px}
+.hero b{display:block;font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.1;overflow-wrap:anywhere}
+.api{background:#ff9f5a;color:#141c3a;border-radius:16px;padding:12px 18px;align-self:center;font-weight:600}
+.api strong{display:block;font-size:1.8rem}
+#cepat button{border-radius:99px;padding:10px 16px}
+.hari{display:flex;align-items:flex-end;gap:8px;height:150px}
+.hari div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:.8rem;min-width:0}
+.hari i{display:block;background:var(--pri);border-radius:6px 6px 0 0;min-height:3px}
+.hari div:last-child i{background:var(--coin)}
+.box{border-radius:18px}
+</style>
+</head>
+<body>
+<form id="masuk">
+<h1>YuNabung</h1><p class="mute">Masuk untuk lihat catatan keuanganmu.</p>
+<input id="email" placeholder="Username" aria-label="Username" autocomplete="username" autocapitalize="none" required>
+<input id="sandi" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+<button class="on">Masuk</button><p id="info" class="out" role="status"></p>
+</form>
+<nav hidden><h1>YuNabung</h1>
+<button data-v="dash" class="on">Dashboard</button><button data-v="input">Input transaksi</button>
+<button id="keluar">Keluar</button><p class="mute" id="status" role="status"></p></nav>
+<main hidden>
+<div class="bar"><label>Bulan <input type="month" id="bln"></label></div>
+<section id="dash">
+<div class="hero" id="hero"></div>
+<div class="bar" id="cepat"><span>Catat cepat:</span><button data-q="Makan">🍜 Makan</button><button data-q="Transport">🛵 Transport</button><button data-q="Belanja">🛍️ Belanja</button><button data-q="Hiburan">🎮 Hiburan</button><button data-q="Gaji">💰 Gaji</button></div>
+<div class="cards" id="cards"></div>
+<div class="box" style="margin-top:12px"><h3>Pengeluaran 7 hari terakhir</h3><div class="hari" id="hari"></div></div>
+<div class="two"><div class="box"><h3>Pengeluaran per kategori</h3><div id="kats"></div></div><div class="box"><h3>Transaksi terbaru</h3><div id="baru"></div></div></div>
+</section>
+<section id="input" hidden>
+<h2>Input transaksi</h2>
+<div class="bar"><input id="cari" placeholder="Cari kategori atau keterangan" aria-label="Cari"><button id="salin">Salin untuk Excel</button><span class="mute" id="msg" role="status">Isi baris kuning lalu tekan Enter. Sel lain bisa langsung diedit.</span></div>
+<div class="wrap"><table>
+<thead><tr><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Keterangan</th><th>Metode</th><th>Jumlah</th><th class="r">Saldo</th><th></th></tr></thead>
+<tbody id="rows"></tbody><tfoot id="total"></tfoot></table></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ISI DUA BARIS INI dari project Supabase kamu (jangan pakai secret / service_role key)
+const SUPABASE_URL='https://htcqerktjhvsilbergur.supabase.co';
+const SUPABASE_KEY='sb_publishable_z8Ug1odsnA9jw4ju503Y0Q_yKR6blhe';
+const $=id=>document.getElementById(id);
+const rp=n=>(n<0?'-':'')+'Rp'+Math.abs(n).toLocaleString('id-ID');
+const num=s=>Number(String(s).replace(/\D/g,''));
+const fmt=n=>n?n.toLocaleString('id-ID'):'';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KAT={out:['Makan','Transport','Belanja','Tagihan','Hiburan','Kesehatan','Lainnya'],in:['Gaji','Bonus','Usaha','Hadiah','Lainnya']};
+const MET=['Tunai','Transfer','E-wallet','Kartu'];
+let d={tx:[]};
+const db=SUPABASE_URL&&SUPABASE_KEY?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let antre=Promise.resolve();
+const now=new Date(),today=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('bln').value=today.slice(0,7);
+const sum=(a,t)=>a.filter(x=>x.t===t).reduce((s,x)=>s+x.n,0);
+const bebas=()=>sum(d.tx,'in')-sum(d.tx,'out');
+const opt=(a,v)=>a.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('');
+const jenis=v=>`<option value="out"${v==='out'?' selected':''}>Keluar</option><option value="in"${v==='in'?' selected':''}>Masuk</option>`;
+const cells=(x)=>`<td><input type="date" data-k="d" value="${x.d}" aria-label="Tanggal"></td><td><select data-k="t" aria-label="Jenis">${jenis(x.t)}</select></td><td><select data-k="k" aria-label="Kategori">${opt(KAT[x.t],x.k)}</select></td><td><input data-k="c" value="${esc(x.c)}" aria-label="Keterangan"></td><td><select data-k="m" aria-label="Metode">${opt(MET,x.m)}</select></td><td><input class="r ${x.t}" data-k="n" inputmode="numeric" value="${fmt(x.n)}" aria-label="Jumlah"></td>`;
+let draft={d:today,t:'out',k:'Makan',c:'',m:'Tunai',n:0},view=[];
+function save(){
+  const isi=JSON.parse(JSON.stringify(d));$('status').textContent='Menyimpan...';
+  antre=antre.then(async()=>{const {error}=await db.from('catatan').upsert({data:isi},{onConflict:'user_id'});$('status').textContent=error?'Gagal menyimpan. Cek internet, lalu edit lagi.':'Tersimpan online.'}).catch(()=>{$('status').textContent='Gagal menyimpan.'});
+  render();
+}
+async function buka(){
+  const {data,error}=await db.from('catatan').select('data').maybeSingle();
+  if(error){$('info').textContent='Gagal memuat data: '+error.message;return}
+  let lama=null;
+  if(data)d=data.data;else{try{lama=JSON.parse(localStorage.getItem('celengan'))}catch(e){}if(lama)d=lama}
+  $('masuk').reset();$('info').textContent='';$('masuk').hidden=true;document.querySelector('nav').hidden=false;document.querySelector('main').hidden=false;
+  if(lama)save();else render();
+}
+$('masuk').onsubmit=async e=>{
+  e.preventDefault();
+  if(!db){$('info').textContent='Supabase belum disetel. Isi URL dan key di index.html.';return}
+  $('info').textContent='Memeriksa...';
+  const {error}=await db.auth.signInWithPassword({email:$('email').value.trim().toLowerCase().replace(/^([^@]+)$/,'$1@yunabung.example.com'),password:$('sandi').value});
+  if(error){$('info').textContent='Gagal masuk: '+error.message;return}
+  buka();
+};
+$('keluar').onclick=async()=>{await antre;await db.auth.signOut();location.reload()};
+function render(){
+  const b=$('bln').value,q=$('cari').value.toLowerCase();
+  let run=0;
+  const all=d.tx.map((x,i)=>({x,i})).sort((a,c)=>a.x.d.localeCompare(c.x.d)||a.i-c.i).map(r=>{run+=r.x.t==='in'?r.x.n:-r.x.n;r.saldo=run;return r});
+  const m=all.filter(r=>r.x.d.startsWith(b)),mx=m.map(r=>r.x),i=sum(mx,'in'),o=sum(mx,'out');
+  $('cards').innerHTML=[['Masuk bulan ini',i,'in'],['Keluar bulan ini',o,'out'],['Selisih bulan ini',i-o,i<o?'out':'in']].map(([l,v,c])=>`<div class="box"><span class="mute">${l}</span><b class="big ${c}">${rp(v)}</b></div>`).join('');
+  const tgl=n=>{const t=new Date(today+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-n);return t.toISOString().slice(0,10)};
+  const ada=new Set(d.tx.map(x=>x.d));let st=0,n=ada.has(today)?0:1;while(ada.has(tgl(n))){st++;n++}
+  const jam=new Date().getHours(),sapa=jam<11?'Selamat pagi':jam<15?'Selamat siang':jam<18?'Selamat sore':'Selamat malam';
+  $('hero').innerHTML=`<div>${sapa} 👋<b>${rp(bebas())}</b>Saldo kamu sekarang</div><div class="api">🔥 Streak<strong>${st} hari</strong>${ada.has(today)?'Hari ini sudah dicatat':'Catat hari ini, yuk'}</div>`;
+  const h=[6,5,4,3,2,1,0].map(n=>[tgl(n),sum(d.tx.filter(x=>x.d===tgl(n)),'out')]),mak=Math.max(1,...h.map(a=>a[1]));
+  $('hari').innerHTML=h.map(([t,v])=>`<div title="${rp(v)}">${v?Intl.NumberFormat('id-ID',{notation:'compact'}).format(v):''}<i style="height:${v/mak*70}%"></i>${t.slice(8)}/${t.slice(5,7)}</div>`).join('');
+  const k={};mx.filter(x=>x.t==='out').forEach(x=>k[x.k]=(k[x.k]||0)+x.n);
+  const W=['#2b47c9','#ff9f5a','#9b5de5','#e0567a','#2aa7c9','#e8b92f','#8a93b8'];
+  const kl=Object.entries(k).sort((a,c)=>c[1]-a[1]);let jalan=0;
+  const irisan=kl.map(([n,v],j)=>{const a=jalan;jalan+=v/o*100;return `${W[j%7]} ${a}% ${jalan}%`}).join();
+  $('kats').innerHTML=kl.length?`<div class="donat" style="background:conic-gradient(${irisan})"></div>`+kl.map(([n,v],j)=>`<div class="leg"><i style="background:${W[j%7]}"></i>${esc(n)}<span>${rp(v)} (${Math.round(v/o*100)}%)</span></div>`).join(''):'<span class="mute">Belum ada pengeluaran.</span>';
+  $('baru').innerHTML=m.slice(-6).reverse().map(({x})=>`<p><span>${x.d} · ${esc(x.k)}</span><b class="${x.t}">${x.t==='in'?'+':'-'}${rp(x.n)}</b></p>`).join('')||'<span class="mute">Belum ada transaksi. Isi lewat Input transaksi.</span>';
+  view=m.filter(({x})=>(x.k+' '+(x.c||'')).toLowerCase().includes(q));
+  $('rows').innerHTML=`<tr class="baru" data-i="new">${cells(draft)}<td class="r mute">baru</td><td><button class="on" id="tambah">Tambah</button></td></tr>`+view.map(r=>`<tr data-i="${r.i}">${cells(r.x)}<td class="r">${rp(r.saldo)}</td><td><button data-h="${r.i}" aria-label="Hapus baris">✕</button></td></tr>`).join('');
+  const v=view.map(r=>r.x);
+  $('total').innerHTML=`<tr><td colspan="5">Total ${v.length} baris</td><td class="r" colspan="3"><span class="in">Masuk ${rp(sum(v,'in'))}</span> &nbsp; <span class="out">Keluar ${rp(sum(v,'out'))}</span></td></tr>`;
+}
+function tambah(){
+  if(!draft.n){$('msg').textContent='Isi jumlahnya dulu.';return}
+  d.tx.push({...draft});$('bln').value=draft.d.slice(0,7);$('cari').value='';$('msg').textContent='Tersimpan: '+rp(draft.n);
+  draft={...draft,c:'',n:0};save();$('rows').querySelector('[data-k="c"]').focus();
+}
+function ubah(e){
+  const k=e.target.dataset.k,tr=e.target.closest('tr');if(!k)return;
+  const x=tr.dataset.i==='new'?draft:d.tx[tr.dataset.i];
+  if(k==='d'&&!e.target.value){render();return}
+  x[k]=k==='n'?num(e.target.value):e.target.value;
+  if(k==='t')x.k=KAT[x.t][0];
+  if(x!==draft)setTimeout(()=>{const a=document.activeElement,i=a.closest('tr')?.dataset.i,f=a.dataset.k;save();if(f)$('rows').querySelector(`tr[data-i="${i}"] [data-k="${f}"]`)?.focus()});
+  else if(k==='t'){render();$('rows').querySelector('[data-k="k"]').focus()}
+}
+$('rows').onchange=ubah;
+$('rows').oninput=e=>{if(e.target.dataset.k==='n')e.target.value=fmt(num(e.target.value));if(e.target.closest('tr').dataset.i==='new'){const k=e.target.dataset.k;if(k==='n'||k==='c')draft[k]=k==='n'?num(e.target.value):e.target.value}};
+$('rows').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();e.target.closest('tr').dataset.i==='new'?tambah():e.target.blur()}};
+$('bln').onchange=render;$('cari').oninput=render;
+$('salin').onclick=async()=>{
+  const t=[['Tanggal','Jenis','Kategori','Keterangan','Metode','Jumlah'],...view.map(({x})=>[x.d,x.t==='in'?'Masuk':'Keluar',x.k,(x.c||'').replace(/^[=+\-@]/,"'$&"),x.m||'',x.n])].map(r=>r.join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(t);$('msg').textContent='Tersalin. Tempel di Excel.'}catch(e){$('msg').textContent='Browser tidak mengizinkan salin.'}
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+  if(s.q){
+    draft={...draft,d:today,t:s.q==='Gaji'?'in':'out',k:s.q,c:'',n:0};render();
+    document.querySelector('[data-v="input"]').click();$('rows').querySelector('[data-k="n"]').focus();
+  }
+  else if(s.v){['dash','input'].forEach(v=>$(v).hidden=v!==s.v);document.querySelectorAll('[data-v]').forEach(n=>n.className=n===b?'on':'')}
+  else if(b.id==='tambah')tambah();
+  else if(s.h!==undefined){
+    if(!s.yakin){s.yakin=1;b.textContent='Yakin?';setTimeout(render,3000);return}
+    d.tx.splice(s.h,1);save();
+  }
+});
+if(db)db.auth.getSession().then(({data})=>{if(data.session)buka()});
+</script>
+</body>
+</html>
