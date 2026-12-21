@@ -86,6 +86,19 @@ input,select,button{font-size:16px;min-height:44px}
 .item div{flex:1;min-width:0;overflow-wrap:anywhere}
 .hero{padding:18px}
 }
+
+.prof{display:flex;align-items:center;gap:10px;margin:0 8px 16px;padding:8px;border-radius:14px;background:#ffffff1f}
+.ava{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex:none}
+.prof b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px}
+.avs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.avs button{font-size:1.8rem;width:58px;height:58px;min-height:0;padding:0;border-radius:50%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chips span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 12px}
+.chips span button{padding:0;width:24px;height:24px;min-height:0;border-radius:50%;line-height:1}
+.goal{margin-bottom:16px}.goal .bar{margin:8px 0 0}
+.form{display:grid;gap:10px;max-width:420px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:16px}
+@media(max-width:760px){.prof{width:100%;margin:0}.gl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -96,7 +109,8 @@ input,select,button{font-size:16px;min-height:44px}
 <button class="on">Masuk</button><p id="info" class="out" role="status"></p>
 </form>
 <nav hidden><h1>YuNabung</h1>
-<button data-v="dash" class="on">Dashboard</button><button data-v="input">Input transaksi</button>
+<div class="prof"><div class="ava" id="navava">🐱</div><b id="navnama"></b></div>
+<button data-v="dash" class="on">Dashboard</button><button data-v="input">Input transaksi</button><button data-v="goal">Target nabung</button><button data-v="set">Pengaturan</button>
 <button id="keluar">Keluar</button><p class="mute" id="status" role="status"></p></nav>
 <main hidden>
 <div class="bar"><label>Bulan <input type="month" id="bln"></label></div>
@@ -105,6 +119,7 @@ input,select,button{font-size:16px;min-height:44px}
 <div class="bar" id="cepat"><span>Catat cepat:</span><button data-q="Makan">🍜 Makan</button><button data-q="Transport">🛵 Transport</button><button data-q="Belanja">🛍️ Belanja</button><button data-q="Hiburan">🎮 Hiburan</button><button data-q="Gaji">💰 Gaji</button></div>
 <div class="cards" id="cards"></div>
 <div class="box" style="margin-top:12px"><h3>Pengeluaran 7 hari terakhir</h3><div class="hari" id="hari"></div></div>
+<div class="box" id="dgoal" style="margin-top:12px" hidden><h3>Target nabung</h3><div id="dglist"></div></div>
 <div class="two"><div class="box"><h3>Pengeluaran per kategori</h3><div id="kats"></div></div><div class="box"><h3>Transaksi terbaru</h3><div id="baru"></div></div></div>
 </section>
 <section id="input" hidden>
@@ -124,6 +139,28 @@ input,select,button{font-size:16px;min-height:44px}
 <thead><tr><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Keterangan</th><th>Metode</th><th>Jumlah</th><th class="r">Saldo</th><th></th></tr></thead>
 <tbody id="rows"></tbody><tfoot id="total"></tfoot></table></div>
 </section>
+<section id="goal" hidden>
+<h2>Target nabung</h2>
+<div class="box"><h3>Tambah target baru</h3>
+<form id="gform" class="form"><input id="gnama" placeholder="Nama target (mis. Laptop baru)" aria-label="Nama target" required><input id="gjml" inputmode="numeric" placeholder="Jumlah target Rp" aria-label="Jumlah target" required><input id="gemo" placeholder="Emoji (opsional)" aria-label="Emoji" maxlength="4"><button class="on">Tambah target</button></form></div>
+<div class="gl" id="glist"></div>
+</section>
+<section id="set" hidden>
+<h2>Pengaturan</h2>
+<div class="two" style="margin-top:0">
+<div class="box"><h3>Profil pengguna</h3>
+<p class="mute" id="pemail"></p>
+<div class="avs" id="avs"></div>
+<form id="pform" class="form"><input id="pnama" placeholder="Nama panggilan" aria-label="Nama panggilan" maxlength="30"><button class="on">Simpan profil</button><span id="pmsg" role="status"></span></form></div>
+<div class="box"><h3>Reset password</h3>
+<form id="rform" class="form"><input id="plama" type="password" placeholder="Password lama" aria-label="Password lama" autocomplete="current-password" required><input id="pbaru" type="password" placeholder="Password baru (min. 6 karakter)" aria-label="Password baru" autocomplete="new-password" required><input id="pulang" type="password" placeholder="Ulangi password baru" aria-label="Ulangi password baru" autocomplete="new-password" required><button class="on">Ganti password</button><span id="rmsg" role="status"></span></form></div>
+</div>
+<div class="two">
+<div class="box"><h3>Kategori pengeluaran</h3><div class="chips" id="cout"></div><form class="form" data-add="out"><input placeholder="Kategori baru" aria-label="Kategori pengeluaran baru" required><button class="on">Tambah</button></form></div>
+<div class="box"><h3>Kategori pemasukan</h3><div class="chips" id="cin"></div><form class="form" data-add="in"><input placeholder="Kategori baru" aria-label="Kategori pemasukan baru" required><button class="on">Tambah</button></form></div>
+</div>
+<div class="box" style="margin-top:16px"><h3>Metode pembayaran</h3><div class="chips" id="cmet"></div><form class="form" data-add="met"><input placeholder="Metode baru (mis. QRIS)" aria-label="Metode baru" required><button class="on">Tambah</button></form></div>
+</section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -136,7 +173,9 @@ const num=s=>Number(String(s).replace(/\D/g,''));
 const fmt=n=>n?n.toLocaleString('id-ID'):'';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KAT={out:['Makan','Transport','Belanja','Tagihan','Hiburan','Kesehatan','Lainnya'],in:['Gaji','Bonus','Usaha','Hadiah','Lainnya']};
-const MET=['Tunai','Transfer','E-wallet','Kartu'];
+let MET=['Tunai','Transfer','E-wallet','Kartu'];
+const AVA=['🐱','🐶','🐼','🦊','🐸','🐵','🐰','🐻','🐧','🦁','🐯','🐨','🐥','🦄','🐙','🐳'];
+let uemail='';
 let d={tx:[]};
 const db=SUPABASE_URL&&SUPABASE_KEY?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 let antre=Promise.resolve();
@@ -144,9 +183,16 @@ const now=new Date(),today=new Date(now-now.getTimezoneOffset()*6e4).toISOString
 $('bln').value=today.slice(0,7);
 const sum=(a,t)=>a.filter(x=>x.t===t).reduce((s,x)=>s+x.n,0);
 const bebas=()=>sum(d.tx,'in')-sum(d.tx,'out');
-const opt=(a,v)=>a.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('');
+const opt=(a,v)=>(v&&!a.includes(v)?[...a,v]:a).map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('');
 const jenis=v=>`<option value="out"${v==='out'?' selected':''}>Keluar</option><option value="in"${v==='in'?' selected':''}>Masuk</option>`;
 const cells=(x)=>`<td><input type="date" data-k="d" value="${x.d}" aria-label="Tanggal"></td><td><select data-k="t" aria-label="Jenis">${jenis(x.t)}</select></td><td><select data-k="k" aria-label="Kategori">${opt(KAT[x.t],x.k)}</select></td><td><input data-k="c" value="${esc(x.c)}" aria-label="Keterangan"></td><td><select data-k="m" aria-label="Metode">${opt(MET,x.m)}</select></td><td><input class="r ${x.t}" data-k="n" inputmode="numeric" value="${fmt(x.n)}" aria-label="Jumlah"></td>`;
+function norm(){
+  d.tx=d.tx||[];d.goals=d.goals||[];
+  d.kat=d.kat||{out:[...KAT.out],in:[...KAT.in]};d.met=d.met||[...MET];d.profile=d.profile||{};
+  KAT.out=d.kat.out;KAT.in=d.kat.in;MET=d.met;
+}
+function fixDraft(){if(!KAT[draft.t].includes(draft.k))draft.k=KAT[draft.t][0];if(!MET.includes(draft.m))draft.m=MET[0]}
+const uname=()=>d.profile.nama||(uemail.split('@')[0]||'Pengguna');
 let draft={d:today,t:'out',k:'Makan',c:'',m:'Tunai',n:0},view=[];
 function save(){
   const isi=JSON.parse(JSON.stringify(d));$('status').textContent='Menyimpan...';
@@ -158,6 +204,8 @@ async function buka(){
   if(error){$('info').textContent='Gagal memuat data: '+error.message;return}
   let lama=null;
   if(data)d=data.data;else{try{lama=JSON.parse(localStorage.getItem('celengan'))}catch(e){}if(lama)d=lama}
+  try{uemail=(await db.auth.getUser()).data.user.email||''}catch(e){}
+  norm();
   $('masuk').reset();$('info').textContent='';$('masuk').hidden=true;document.querySelector('nav').hidden=false;document.querySelector('main').hidden=false;
   if(lama)save();else render();
 }
@@ -175,7 +223,20 @@ $('keluar').onclick=async()=>{
   Object.keys(localStorage).filter(k=>k.startsWith('sb-')).forEach(k=>localStorage.removeItem(k));
   location.reload();
 };
+function renderExtra(){
+  const av=d.profile.avatar||AVA[0];
+  $('navava').textContent=av;$('navnama').textContent=uname();
+  $('avs').innerHTML=AVA.map(a=>`<button type="button" data-av="${a}" class="${a===av?'on':''}" aria-label="Avatar ${a}">${a}</button>`).join('');
+  if(document.activeElement!==$('pnama'))$('pnama').value=d.profile.nama||'';
+  $('pemail').textContent=uemail?'Username: '+uemail.replace('@yunabung.example.com',''):'';
+  const ch=(a,t)=>a.map((n,i)=>`<span>${esc(n)}<button type="button" data-del="${t}" data-i="${i}" aria-label="Hapus ${esc(n)}">✕</button></span>`).join('');
+  $('cout').innerHTML=ch(KAT.out,'out');$('cin').innerHTML=ch(KAT.in,'in');$('cmet').innerHTML=ch(MET,'met');
+  $('dgoal').hidden=!d.goals.length;
+  $('dglist').innerHTML=d.goals.map(g=>{const p=Math.min(100,Math.round(g.s/g.t*100));return `<div class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(g.e||'🎯')} ${esc(g.n)}</b><span>${p}%${g.s>=g.t?' 🎉':''}</span></div><progress max="100" value="${p}"></progress><div class="mute">${rp(g.s)} dari ${rp(g.t)} · sisa ${rp(Math.max(0,g.t-g.s))}</div></div>`}).join('');
+  $('glist').innerHTML=d.goals.map((g,i)=>{const p=Math.min(100,Math.round(g.s/g.t*100));return `<div class="box goal"><h3>${esc(g.e||'🎯')} ${esc(g.n)}</h3><b class="big">${rp(g.s)}</b><span class="mute">dari ${rp(g.t)} (${p}%)${g.s>=g.t?' 🎉 Tercapai!':''}</span><progress max="100" value="${p}"></progress><div class="bar"><input data-gin="${i}" inputmode="numeric" placeholder="Setor Rp" aria-label="Jumlah setoran"><button class="on" data-gs="${i}">Setor</button><button data-gt="${i}">Tarik</button><button data-gx="${i}" aria-label="Hapus target">✕</button></div></div>`}).join('')||'<p class="mute">Belum ada target. Tambahkan target pertamamu di atas.</p>';
+}
 function render(){
+  fixDraft();renderExtra();
   const b=$('bln').value,q=$('cari').value.toLowerCase();
   let run=0;
   const all=d.tx.map((x,i)=>({x,i})).sort((a,c)=>a.x.d.localeCompare(c.x.d)||a.i-c.i).map(r=>{run+=r.x.t==='in'?r.x.n:-r.x.n;r.saldo=run;return r});
@@ -237,13 +298,48 @@ $('salin').onclick=async()=>{
   const t=[['Tanggal','Jenis','Kategori','Keterangan','Metode','Jumlah'],...view.map(({x})=>[x.d,x.t==='in'?'Masuk':'Keluar',x.k,(x.c||'').replace(/^[=+\-@]/,"'$&"),x.m||'',x.n])].map(r=>r.join('\t')).join('\n');
   try{await navigator.clipboard.writeText(t);$('msg').textContent='Tersalin. Tempel di Excel.'}catch(e){$('msg').textContent='Browser tidak mengizinkan salin.'}
 };
+$('glist').oninput=e=>{if(e.target.dataset.gin!==undefined)e.target.value=fmt(num(e.target.value))};
+$('gjml').oninput=e=>{e.target.value=fmt(num(e.target.value))};
+$('gform').onsubmit=e=>{e.preventDefault();const t=num($('gjml').value),n=$('gnama').value.trim();if(!n||!t)return;
+  d.goals.push({n,t,s:0,e:$('gemo').value.trim()||'🎯'});$('gform').reset();save()};
+$('glist').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+  const jml=i=>num(document.querySelector(`[data-gin="${i}"]`).value);
+  if(s.gs!==undefined){const v=jml(s.gs);if(!v)return;d.goals[s.gs].s+=v;save()}
+  else if(s.gt!==undefined){const v=jml(s.gt);if(!v)return;d.goals[s.gt].s=Math.max(0,d.goals[s.gt].s-v);save()}
+  else if(s.gx!==undefined){if(confirm('Hapus target "'+d.goals[s.gx].n+'"?')){d.goals.splice(s.gx,1);save()}}
+};
+$('avs').onclick=e=>{const b=e.target.closest('button');if(!b)return;d.profile.avatar=b.dataset.av;save()};
+$('pform').onsubmit=e=>{e.preventDefault();d.profile.nama=$('pnama').value.trim();save();$('pmsg').textContent='Profil tersimpan.'};
+$('rform').onsubmit=async e=>{
+  e.preventDefault();const m=$('rmsg'),lama=$('plama').value,baru=$('pbaru').value;
+  if(baru.length<6){m.textContent='Password baru minimal 6 karakter.';return}
+  if(baru!==$('pulang').value){m.textContent='Ulangi password tidak sama.';return}
+  m.textContent='Memproses...';
+  const {error:e1}=await db.auth.signInWithPassword({email:uemail,password:lama});
+  if(e1){m.textContent='Password lama salah.';return}
+  const {error}=await db.auth.updateUser({password:baru});
+  if(error){m.textContent='Gagal: '+error.message;return}
+  $('rform').reset();m.textContent='Password berhasil diganti.';
+};
+document.querySelectorAll('#set form[data-add]').forEach(f=>f.onsubmit=e=>{
+  e.preventDefault();const t=f.dataset.add,i=f.querySelector('input'),v=i.value.trim(),a=t==='met'?MET:KAT[t];
+  if(!v)return;if(a.some(x=>x.toLowerCase()===v.toLowerCase())){i.value='';return}
+  a.push(v);i.value='';save();
+});
+$('set').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-del]');if(!b)return;
+  const t=b.dataset.del,a=t==='met'?MET:KAT[t],i=+b.dataset.i;
+  if(a.length<2){alert('Minimal harus ada satu pilihan.');return}
+  if(confirm('Hapus "'+a[i]+'"? Transaksi lama tetap menyimpan namanya.')){a.splice(i,1);save()}
+});
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const s=b.dataset;
   if(s.q){
     draft={...draft,d:today,t:s.q==='Gaji'?'in':'out',k:s.q,c:'',n:0};render();
     document.querySelector('[data-v="input"]').click();(matchMedia('(max-width:760px)').matches?$('hjml'):$('rows').querySelector('[data-k="n"]')).focus();
   }
-  else if(s.v){['dash','input'].forEach(v=>$(v).hidden=v!==s.v);document.querySelectorAll('[data-v]').forEach(n=>n.className=n===b?'on':'')}
+  else if(s.v){['dash','input','goal','set'].forEach(v=>$(v).hidden=v!==s.v);document.querySelectorAll('[data-v]').forEach(n=>n.className=n===b?'on':'')}
   else if(b.id==='tambah')tambah();
   else if(s.h!==undefined){
     if(!s.yakin){s.yakin=1;b.textContent='Yakin?';setTimeout(render,3000);return}
