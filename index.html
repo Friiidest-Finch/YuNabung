@@ -64,8 +64,6 @@ body:has(#masuk:not([hidden])){background:linear-gradient(140deg,#1b2a75,#6a3fc4
 @media(max-width:760px){.cards{grid-template-columns:1fr}main{padding:14px}}
 .hero{background:linear-gradient(125deg,#1d2f8f,#3f5ee0);color:#fff;border-radius:22px;padding:26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:12px}
 .hero b{display:block;font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.1;overflow-wrap:anywhere}
-.api{background:#ff9f5a;color:#141c3a;border-radius:16px;padding:12px 18px;align-self:center;font-weight:600}
-.api strong{display:block;font-size:1.8rem}
 #cepat button{border-radius:99px;padding:10px 16px}
 .hari{display:flex;align-items:flex-end;gap:8px;height:150px}
 .hari div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:.8rem;min-width:0}
@@ -153,9 +151,8 @@ function render(){
   const m=all.filter(r=>r.x.d.startsWith(b)),mx=m.map(r=>r.x),i=sum(mx,'in'),o=sum(mx,'out');
   $('cards').innerHTML=[['Masuk bulan ini',i,'in'],['Keluar bulan ini',o,'out'],['Selisih bulan ini',i-o,i<o?'out':'in']].map(([l,v,c])=>`<div class="box"><span class="mute">${l}</span><b class="big ${c}">${rp(v)}</b></div>`).join('');
   const tgl=n=>{const t=new Date(today+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-n);return t.toISOString().slice(0,10)};
-  const ada=new Set(d.tx.map(x=>x.d));let st=0,n=ada.has(today)?0:1;while(ada.has(tgl(n))){st++;n++}
   const jam=new Date().getHours(),sapa=jam<11?'Selamat pagi':jam<15?'Selamat siang':jam<18?'Selamat sore':'Selamat malam';
-  $('hero').innerHTML=`<div>${sapa} 👋<b>${rp(bebas())}</b>Saldo kamu sekarang</div><div class="api">🔥 Streak<strong>${st} hari</strong>${ada.has(today)?'Hari ini sudah dicatat':'Catat hari ini, yuk'}</div>`;
+  $('hero').innerHTML=`<div>${sapa} 👋<b>${rp(bebas())}</b>Saldo kamu sekarang</div>`;
   const h=[6,5,4,3,2,1,0].map(n=>[tgl(n),sum(d.tx.filter(x=>x.d===tgl(n)),'out')]),mak=Math.max(1,...h.map(a=>a[1]));
   $('hari').innerHTML=h.map(([t,v])=>`<div title="${rp(v)}">${v?Intl.NumberFormat('id-ID',{notation:'compact'}).format(v):''}<i style="height:${v/mak*70}%"></i>${t.slice(8)}/${t.slice(5,7)}</div>`).join('');
   const k={};mx.filter(x=>x.t==='out').forEach(x=>k[x.k]=(k[x.k]||0)+x.n);
