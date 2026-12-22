@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>YuNabung</title>
 <meta name="claude:search" content="YuNabung adalah dashboard keuangan desktop dalam rupiah. Catat transaksi di tabel mirip Excel, lihat ringkasan dan grafik kategori.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f3f6f5;--card:#fff;--ink:#132b2e;--mute:#5a6e70;--line:#d7e2e0;--pri:#0f3b4a;--on:#fff;--coin:#d94a3f;--out:#a8362c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1f24;--card:#113036;--ink:#e6f1ef;--mute:#9fb6b4;--line:#1e4046;--pri:#4fa3b4;--on:#06161a;--out:#ff8f7f}}
@@ -13,7 +13,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 'Bricolage Grotesque',system-ui,sans-serif;display:flex;min-height:100vh}
 nav{width:200px;flex:none;background:var(--card);border-right:1px solid var(--line);padding:20px 12px}
-nav h1{font-size:1.3rem;margin:0 8px 20px}
+nav h1{font-size:1.7rem;margin:0 0 24px;padding:0 4px;white-space:nowrap}
+.logo{font-family:'Fredoka',sans-serif;font-weight:700}
 main{flex:1;min-width:0;padding:24px}
 input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 button{cursor:pointer;font-weight:600}
@@ -62,7 +63,7 @@ button{border-radius:10px;transition:filter .15s}button:hover{filter:brightness(
 .wrap{border-radius:14px}
 body:has(#masuk:not([hidden])){background:linear-gradient(140deg,#0a262c,#1f6b7a)}
 #masuk{background:var(--card);padding:32px;border-radius:24px;width:min(380px,92vw);box-shadow:0 20px 50px #0005}
-#masuk h1{font-size:2rem;font-weight:800}#masuk input,#masuk button{padding:12px}
+#masuk h1{font-size:2.2rem;font-weight:800}#masuk input,#masuk button{padding:12px}
 @media(max-width:760px){.cards{grid-template-columns:1fr}main{padding:14px}}
 .hero{background:linear-gradient(125deg,#0f3b4a,#1f6b7a);color:#fff;border-radius:22px;padding:26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:12px}
 .hero b{display:block;font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.1;overflow-wrap:anywhere}
@@ -105,12 +106,12 @@ input,select,button{font-size:16px;min-height:44px}
 </head>
 <body>
 <form id="masuk">
-<h1>YuNabung</h1><p class="mute">Masuk untuk lihat catatan keuanganmu.</p>
+<h1 class="logo">YuNabung</h1><p class="mute">Masuk untuk lihat catatan keuanganmu.</p>
 <input id="email" placeholder="Username" aria-label="Username" autocomplete="username" autocapitalize="none" required>
 <input id="sandi" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
 <button class="on">Masuk</button><p id="info" class="out" role="status"></p>
 </form>
-<nav hidden><h1>YuNabung</h1>
+<nav hidden><h1 class="logo">YuNabung</h1>
 <div class="prof"><div class="ava" id="navava">🐱</div><b id="navnama"></b></div>
 <button data-v="dash" class="on">Dashboard</button><button data-v="input">Input transaksi</button><button data-v="goal">Target nabung</button><button data-v="set">Pengaturan</button>
 <button id="keluar">Keluar</button><p class="mute" id="status" role="status"></p></nav>
