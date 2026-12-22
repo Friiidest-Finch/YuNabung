@@ -25,6 +25,7 @@ h2{margin:0 0 16px}h3{margin:0 0 10px;font-size:1rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0;overflow-wrap:anywhere}
 .box b.big{display:block;font-size:1.5rem;font-weight:800}
+.cards b.big{color:var(--ink)}
 .mute{color:var(--mute)}.in{color:var(--pri)}.out{color:var(--ink)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
 .wrap{overflow:auto;background:var(--card);border:1px solid var(--line)}
@@ -50,10 +51,9 @@ main{padding:32px}
 h2{font-size:1.9rem;font-weight:800}
 button{border-radius:10px;transition:filter .15s}button:hover{filter:brightness(1.1)}
 .box{border-radius:20px;padding:22px}
-.cards{grid-template-columns:1.6fr 1fr 1fr;gap:16px}.two{gap:16px;margin-top:16px}
-.cards .box:first-child{background:linear-gradient(135deg,#0f3b4a,#1f6b7a);color:#fff;border:0}
-.cards .box:first-child .mute{color:#cfe8e5}.cards .box:first-child .big{font-size:2.4rem}
-.cards .box:nth-child(2){border-bottom:5px solid var(--pri)}.cards .box:nth-child(3){border-bottom:5px solid var(--line)}
+.cards{gap:16px}.two{gap:16px;margin-top:16px}
+.cards .box{border-bottom:5px solid var(--line)}
+.cards .box:first-child{border-bottom-color:var(--pri)}
 .donat{width:170px;aspect-ratio:1;border-radius:50%;margin:4px auto 16px;-webkit-mask:radial-gradient(transparent 55%,#000 56%);mask:radial-gradient(transparent 55%,#000 56%)}
 .leg{display:flex;align-items:center;gap:8px;padding:5px 0}.leg i{width:12px;height:12px;border-radius:4px;flex:none}.leg span{margin-left:auto}
 #baru p{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
