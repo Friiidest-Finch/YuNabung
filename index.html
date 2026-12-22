@@ -29,6 +29,7 @@ h2{margin:0 0 16px}h3{margin:0 0 10px;font-size:1rem}
 .box b.big{display:block;font-size:1.5rem;font-weight:800}
 .cards b.big{color:var(--ink)}
 .mute{color:var(--mute)}.in{color:var(--pri)}.out{color:var(--ink)}
+#input .out{color:var(--coin)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
 .wrap{overflow:auto;background:var(--card);border:1px solid var(--line)}
 table{border-collapse:collapse;width:100%;min-width:840px}
@@ -80,7 +81,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-right:0;border-
 nav h1{width:100%;margin:0}nav button{width:auto;margin:0}nav p{margin:0;width:100%;font-size:.8rem}
 input,select,button{font-size:16px;min-height:44px}
 #hp{display:grid;gap:10px}
-#input .wrap,#salin,#msg{display:none}
+#input .wrap,#salin,#msg,#input .tabTitle{display:none}
 #hp input{width:100%;min-width:0}
 #hp input[type=date]{font-size:15px;padding-inline:6px}
 #hp input[type=date]{-webkit-appearance:none;appearance:none;box-sizing:border-box;display:block}
@@ -139,9 +140,14 @@ input,select,button{font-size:16px;min-height:44px}
 <div id="hmsg" role="status"></div>
 <div id="hlist"></div>
 </form>
+<h3 class="tabTitle">Pemasukan</h3>
 <div class="wrap"><table>
-<thead><tr><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Keterangan</th><th>Metode</th><th>Jumlah</th><th class="r">Saldo</th><th></th></tr></thead>
-<tbody id="rows"></tbody><tfoot id="total"></tfoot></table></div>
+<thead><tr><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th>Metode</th><th>Jumlah</th><th class="r">Saldo</th><th></th></tr></thead>
+<tbody id="rowsIn"></tbody><tfoot id="totalIn"></tfoot></table></div>
+<h3 class="tabTitle" style="margin-top:20px">Pengeluaran</h3>
+<div class="wrap"><table>
+<thead><tr><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th>Metode</th><th>Jumlah</th><th class="r">Saldo</th><th></th></tr></thead>
+<tbody id="rowsOut"></tbody><tfoot id="totalOut"></tfoot></table></div>
 </section>
 <section id="goal" hidden>
 <h2>Target nabung</h2>
@@ -188,8 +194,13 @@ $('bln').value=today.slice(0,7);
 const sum=(a,t)=>a.filter(x=>x.t===t).reduce((s,x)=>s+x.n,0);
 const bebas=()=>sum(d.tx,'in')-sum(d.tx,'out');
 const opt=(a,v)=>(v&&!a.includes(v)?[...a,v]:a).map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('');
-const jenis=v=>`<option value="out"${v==='out'?' selected':''}>Keluar</option><option value="in"${v==='in'?' selected':''}>Masuk</option>`;
-const cells=(x)=>`<td><input type="date" data-k="d" value="${x.d}" aria-label="Tanggal"></td><td><select data-k="t" aria-label="Jenis">${jenis(x.t)}</select></td><td><select data-k="k" aria-label="Kategori">${opt(KAT[x.t],x.k)}</select></td><td><input data-k="c" value="${esc(x.c)}" aria-label="Keterangan"></td><td><select data-k="m" aria-label="Metode">${opt(MET,x.m)}</select></td><td><input class="r ${x.t}" data-k="n" inputmode="numeric" value="${fmt(x.n)}" aria-label="Jumlah"></td>`;
+const cells=(x)=>`<td><input type="date" data-k="d" value="${x.d}" aria-label="Tanggal"></td><td><select data-k="k" aria-label="Kategori">${opt(KAT[x.t],x.k)}</select></td><td><input data-k="c" value="${esc(x.c)}" aria-label="Keterangan"></td><td><select data-k="m" aria-label="Metode">${opt(MET,x.m)}</select></td><td><input class="r ${x.t}" data-k="n" inputmode="numeric" value="${fmt(x.n)}" aria-label="Jumlah"></td>`;
+const freshRow=t=>({t,d:today,k:KAT[t][0],c:'',m:MET[0],n:0});
+let rowDraft=null;
+function fixRowDraft(){
+  if(!rowDraft)rowDraft={in:freshRow('in'),out:freshRow('out')};
+  ['in','out'].forEach(t=>{if(!KAT[t].includes(rowDraft[t].k))rowDraft[t].k=KAT[t][0];if(!MET.includes(rowDraft[t].m))rowDraft[t].m=MET[0]});
+}
 function norm(){
   d.tx=d.tx||[];d.goals=d.goals||[];
   d.kat=d.kat||{out:[...KAT.out],in:[...KAT.in]};d.met=d.met||[...MET];d.profile=d.profile||{};
@@ -257,11 +268,15 @@ function render(){
   const irisan=kl.map(([n,v],j)=>{const a=jalan;jalan+=v/o*100;return `${W[j%7]} ${a}% ${jalan}%`}).join();
   $('kats').innerHTML=kl.length?`<div class="donat" style="background:conic-gradient(${irisan})"></div>`+kl.map(([n,v],j)=>`<div class="leg"><i style="background:${W[j%7]}"></i>${esc(n)}<span>${rp(v)} (${Math.round(v/o*100)}%)</span></div>`).join(''):'<span class="mute">Belum ada pengeluaran.</span>';
   $('baru').innerHTML=m.slice(-6).reverse().map(({x})=>`<p><span>${x.d} · ${esc(x.k)}</span><b class="${x.t}">${x.t==='in'?'+':'-'}${rp(x.n)}</b></p>`).join('')||'<span class="mute">Belum ada transaksi. Isi lewat Input transaksi.</span>';
+  fixRowDraft();
   view=m.filter(({x})=>(x.k+' '+(x.c||'')).toLowerCase().includes(q));
-  $('rows').innerHTML=`<tr class="baru" data-i="new">${cells(draft)}<td class="r mute">baru</td><td><button class="on" id="tambah">Tambah</button></td></tr>`+view.map(r=>`<tr data-i="${r.i}">${cells(r.x)}<td class="r">${rp(r.saldo)}</td><td><button data-h="${r.i}" aria-label="Hapus baris">✕</button></td></tr>`).join('');
-  const v=view.map(r=>r.x);
+  ['in','out'].forEach(t=>{
+    const vv=view.filter(r=>r.x.t===t);
+    $('rows'+(t==='in'?'In':'Out')).innerHTML=`<tr class="baru" data-i="new${t}">${cells(rowDraft[t])}<td class="r mute">baru</td><td><button class="on" data-tambah="${t}">Tambah</button></td></tr>`+vv.map(r=>`<tr data-i="${r.i}">${cells(r.x)}<td class="r">${rp(r.saldo)}</td><td><button data-h="${r.i}" aria-label="Hapus baris">✕</button></td></tr>`).join('');
+    const v=vv.map(r=>r.x);
+    $('total'+(t==='in'?'In':'Out')).innerHTML=`<tr><td colspan="4">Total ${v.length} baris</td><td class="r ${t}" colspan="2">${t==='in'?'Masuk':'Keluar'} ${rp(sum(v,t))}</td></tr>`;
+  });
   renderHp();
-  $('total').innerHTML=`<tr><td colspan="5">Total ${v.length} baris</td><td class="r" colspan="3"><span class="in">Masuk ${rp(sum(v,'in'))}</span> &nbsp; <span class="out">Keluar ${rp(sum(v,'out'))}</span></td></tr>`;
 }
 function renderHp(){
   $('hjenis').innerHTML=[['out','Pengeluaran'],['in','Pemasukan']].map(([v,l])=>`<button type="button" data-jt="${v}" class="${draft.t===v?'on':''}">${l}</button>`).join('');
@@ -279,24 +294,47 @@ $('hp').onclick=e=>{
   if(s.jt){draft.t=s.jt;draft.k=KAT[s.jt][0];render()}
   if(s.kat){draft.k=s.kat;render()}
 };
-$('hp').onsubmit=e=>{e.preventDefault();const n=draft.n;tambah();$('hmsg').textContent=n?'Tercatat: '+rp(n):'Isi jumlahnya dulu.'};
-function tambah(){
-  if(!draft.n){$('msg').textContent='Isi jumlahnya dulu.';return}
-  d.tx.push({...draft});$('bln').value=draft.d.slice(0,7);$('cari').value='';$('msg').textContent='Tersimpan: '+rp(draft.n);
-  draft={...draft,c:'',n:0};save();$('rows').querySelector('[data-k="c"]').focus();
+$('hp').onsubmit=e=>{e.preventDefault();const n=draft.n;tambah(draft.t,draft);$('hmsg').textContent=n?'Tercatat: '+rp(n):'Isi jumlahnya dulu.'};
+function tambah(t,sumber){
+  const row=sumber||rowDraft[t];
+  if(!row.n){$('msg').textContent='Isi jumlahnya dulu.';return}
+  d.tx.push({...row});$('bln').value=row.d.slice(0,7);$('cari').value='';$('msg').textContent='Tersimpan: '+rp(row.n);
+  if(sumber){draft={...draft,c:'',n:0}}else{rowDraft[t]=freshRow(t)}
+  save();
+  const tb=$('rows'+(t==='in'?'In':'Out'));
+  if(tb)tb.querySelector('[data-k="c"]')?.focus();
+  else $('rows'+(draft.t==='in'?'In':'Out'))?.querySelector('[data-k="c"]')?.focus();
+}
+function cariBaris(tr){
+  const id=tr.dataset.i;
+  if(id==='newin')return rowDraft.in;
+  if(id==='newout')return rowDraft.out;
+  return d.tx[id];
 }
 function ubah(e){
   const k=e.target.dataset.k,tr=e.target.closest('tr');if(!k)return;
-  const x=tr.dataset.i==='new'?draft:d.tx[tr.dataset.i];
+  const x=cariBaris(tr),baru=tr.dataset.i.startsWith('new');
   if(k==='d'&&!e.target.value){render();return}
   x[k]=k==='n'?num(e.target.value):e.target.value;
-  if(k==='t')x.k=KAT[x.t][0];
-  if(x!==draft)setTimeout(()=>{const a=document.activeElement,i=a.closest('tr')?.dataset.i,f=a.dataset.k;save();if(f)$('rows').querySelector(`tr[data-i="${i}"] [data-k="${f}"]`)?.focus()});
-  else if(k==='t'){render();$('rows').querySelector('[data-k="k"]').focus()}
+  if(!baru)setTimeout(()=>{const a=document.activeElement,i=a.closest('tr')?.dataset.i,f=a.dataset.k;save();if(i)document.querySelector(`tr[data-i="${CSS.escape(i)}"] [data-k="${f}"]`)?.focus()});
 }
-$('rows').onchange=ubah;
-$('rows').oninput=e=>{if(e.target.dataset.k==='n')e.target.value=fmt(num(e.target.value));if(e.target.closest('tr').dataset.i==='new'){const k=e.target.dataset.k;if(k==='n'||k==='c')draft[k]=k==='n'?num(e.target.value):e.target.value}};
-$('rows').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();e.target.closest('tr').dataset.i==='new'?tambah():e.target.blur()}};
+function pasang(id){
+  $(id).onchange=ubah;
+  $(id).oninput=e=>{
+    if(e.target.dataset.k==='n')e.target.value=fmt(num(e.target.value));
+    const tr=e.target.closest('tr');
+    if(tr.dataset.i.startsWith('new')){const k=e.target.dataset.k;if(k==='n'||k==='c')cariBaris(tr)[k]=k==='n'?num(e.target.value):e.target.value}
+  };
+  $(id).onkeydown=e=>{
+    if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){
+      e.preventDefault();
+      const tr=e.target.closest('tr');
+      tr.dataset.i.startsWith('new')?tambah(tr.dataset.i.replace('new','')):e.target.blur();
+    }
+  };
+  $(id).onclick=e=>{const t=e.target.closest('button')?.dataset.tambah;if(t)tambah(t)};
+}
+pasang('rowsIn');pasang('rowsOut');
 $('bln').onchange=render;$('cari').oninput=render;
 $('salin').onclick=async()=>{
   const t=[['Tanggal','Jenis','Kategori','Keterangan','Metode','Jumlah'],...view.map(({x})=>[x.d,x.t==='in'?'Masuk':'Keluar',x.k,(x.c||'').replace(/^[=+\-@]/,"'$&"),x.m||'',x.n])].map(r=>r.join('\t')).join('\n');
@@ -340,11 +378,12 @@ $('set').addEventListener('click',e=>{
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const s=b.dataset;
   if(s.q){
-    draft={...draft,d:today,t:s.q==='Gaji'?'in':'out',k:s.q,c:'',n:0};render();
-    document.querySelector('[data-v="input"]').click();(matchMedia('(max-width:760px)').matches?$('hjml'):$('rows').querySelector('[data-k="n"]')).focus();
+    const t=s.q==='Gaji'?'in':'out';
+    draft={...draft,d:today,t,k:s.q,c:'',n:0};render();
+    rowDraft[t].k=s.q;render();
+    document.querySelector('[data-v="input"]').click();(matchMedia('(max-width:760px)').matches?$('hjml'):$('rows'+(t==='in'?'In':'Out')).querySelector('[data-k="n"]')).focus();
   }
   else if(s.v){['dash','input','goal','set'].forEach(v=>$(v).hidden=v!==s.v);document.querySelectorAll('[data-v]').forEach(n=>n.className=n===b?'on':'')}
-  else if(b.id==='tambah')tambah();
   else if(s.h!==undefined){
     if(!s.yakin){s.yakin=1;b.textContent='Yakin?';setTimeout(render,3000);return}
     d.tx.splice(s.h,1);save();
