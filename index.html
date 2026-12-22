@@ -7,9 +7,9 @@
 <meta name="claude:search" content="YuNabung adalah dashboard keuangan desktop dalam rupiah. Catat transaksi di tabel mirip Excel, lihat ringkasan dan grafik kategori.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f1f3f9;--card:#fff;--ink:#141c3a;--mute:#5b6384;--line:#d5daea;--pri:#2b47c9;--on:#fff;--coin:#ff9f5a;--out:#c2364f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1328;--card:#181e3a;--ink:#e8ebfa;--mute:#9aa2c4;--line:#2d355c;--pri:#8ea2ff;--on:#0d1230;--out:#ff8d9b}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1328;--card:#181e3a;--ink:#e8ebfa;--mute:#9aa2c4;--line:#2d355c;--pri:#8ea2ff;--on:#0d1230;--out:#ff8d9b}
+:root{color-scheme:light;--bg:#f3f6f5;--card:#fff;--ink:#132b2e;--mute:#5a6e70;--line:#d7e2e0;--pri:#0f3b4a;--on:#fff;--coin:#d94a3f;--out:#a8362c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1f24;--card:#113036;--ink:#e6f1ef;--mute:#9fb6b4;--line:#1e4046;--pri:#4fa3b4;--on:#06161a;--out:#ff8f7f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1f24;--card:#113036;--ink:#e6f1ef;--mute:#9fb6b4;--line:#1e4046;--pri:#4fa3b4;--on:#06161a;--out:#ff8f7f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 'Bricolage Grotesque',system-ui,sans-serif;display:flex;min-height:100vh}
 nav{width:200px;flex:none;background:var(--card);border-right:1px solid var(--line);padding:20px 12px}
@@ -41,28 +41,28 @@ progress{width:100%;accent-color:var(--pri)}
 #masuk{margin:auto;width:min(340px,90vw);display:grid;gap:10px}
 #masuk h1{margin:0}
 
-nav{background:linear-gradient(170deg,#1b2a75,#2b47c9);color:#fff;border:0}
+nav{background:linear-gradient(170deg,#0a262c,#17505f);color:#fff;border:0}
 nav button{background:transparent;border-color:transparent;color:#fff;padding:11px 14px;border-radius:12px}
 nav button:hover{background:#ffffff1f}
-nav button.on{background:#fff;color:#1b2a75}
-nav .mute{color:#dbe1ff}
+nav button.on{background:#fff;color:#0f3b4a}
+nav .mute{color:#bcdbd8}
 main{padding:32px}
 h2{font-size:1.9rem;font-weight:800}
 button{border-radius:10px;transition:filter .15s}button:hover{filter:brightness(1.1)}
 .box{border-radius:20px;padding:22px}
 .cards{grid-template-columns:1.6fr 1fr 1fr;gap:16px}.two{gap:16px;margin-top:16px}
-.cards .box:first-child{background:linear-gradient(135deg,#2b47c9,#6a3fc4);color:#fff;border:0}
-.cards .box:first-child .mute{color:#e3e6ff}.cards .box:first-child .big{font-size:2.4rem}
+.cards .box:first-child{background:linear-gradient(135deg,#0f3b4a,#1f6b7a);color:#fff;border:0}
+.cards .box:first-child .mute{color:#cfe8e5}.cards .box:first-child .big{font-size:2.4rem}
 .cards .box:nth-child(2){border-bottom:5px solid var(--pri)}.cards .box:nth-child(3){border-bottom:5px solid var(--coin)}
 .donat{width:170px;aspect-ratio:1;border-radius:50%;margin:4px auto 16px;-webkit-mask:radial-gradient(transparent 55%,#000 56%);mask:radial-gradient(transparent 55%,#000 56%)}
 .leg{display:flex;align-items:center;gap:8px;padding:5px 0}.leg i{width:12px;height:12px;border-radius:4px;flex:none}.leg span{margin-left:auto}
 #baru p{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
 .wrap{border-radius:14px}
-body:has(#masuk:not([hidden])){background:linear-gradient(140deg,#1b2a75,#6a3fc4)}
+body:has(#masuk:not([hidden])){background:linear-gradient(140deg,#0a262c,#1f6b7a)}
 #masuk{background:var(--card);padding:32px;border-radius:24px;width:min(380px,92vw);box-shadow:0 20px 50px #0005}
 #masuk h1{font-size:2rem;font-weight:800}#masuk input,#masuk button{padding:12px}
 @media(max-width:760px){.cards{grid-template-columns:1fr}main{padding:14px}}
-.hero{background:linear-gradient(125deg,#1d2f8f,#3f5ee0);color:#fff;border-radius:22px;padding:26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:12px}
+.hero{background:linear-gradient(125deg,#0f3b4a,#1f6b7a);color:#fff;border-radius:22px;padding:26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:12px}
 .hero b{display:block;font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.1;overflow-wrap:anywhere}
 #cepat button{border-radius:99px;padding:10px 16px}
 .hari{display:flex;align-items:flex-end;gap:8px;height:150px}
@@ -248,7 +248,7 @@ function render(){
   const h=[6,5,4,3,2,1,0].map(n=>[tgl(n),sum(d.tx.filter(x=>x.d===tgl(n)),'out')]),mak=Math.max(1,...h.map(a=>a[1]));
   $('hari').innerHTML=h.map(([t,v])=>`<div title="${rp(v)}">${v?Intl.NumberFormat('id-ID',{notation:'compact'}).format(v):''}<i style="height:${v/mak*70}%"></i>${t.slice(8)}/${t.slice(5,7)}</div>`).join('');
   const k={};mx.filter(x=>x.t==='out').forEach(x=>k[x.k]=(k[x.k]||0)+x.n);
-  const W=['#2b47c9','#ff9f5a','#9b5de5','#e0567a','#2aa7c9','#e8b92f','#8a93b8'];
+  const W=['#0f3b4a','#d94a3f','#1f6b7a','#e8a56b','#5a8f8a','#b23a30','#8aa6a1'];
   const kl=Object.entries(k).sort((a,c)=>c[1]-a[1]);let jalan=0;
   const irisan=kl.map(([n,v],j)=>{const a=jalan;jalan+=v/o*100;return `${W[j%7]} ${a}% ${jalan}%`}).join();
   $('kats').innerHTML=kl.length?`<div class="donat" style="background:conic-gradient(${irisan})"></div>`+kl.map(([n,v],j)=>`<div class="leg"><i style="background:${W[j%7]}"></i>${esc(n)}<span>${rp(v)} (${Math.round(v/o*100)}%)</span></div>`).join(''):'<span class="mute">Belum ada pengeluaran.</span>';
